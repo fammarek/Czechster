@@ -18,19 +18,19 @@ const font = (fam, w, f) => `@font-face{font-family:'${fam}';font-weight:${w};sr
 const TEXT = {
   de: { o: 'Original <i>(2–10 Personen)</i>', schritte: [
     'Karten mischen, Stapel mit dem <b>QR-Code nach oben</b> – die Jahre bleiben verdeckt.',
-    'Alle ziehen 1 Karte und legen sie mit dem <b>Jahr nach oben</b> vor sich – der Start der eigenen Zeitleiste.',
+    'Lockerer Einstieg: Alle ziehen 1 Karte, <b>scannen</b> sie zum Einhören und drehen sie dann um – der Start der eigenen Zeitleiste.',
     'Wer dran ist, <b>scannt</b> die oberste Karte, hört das Lied und legt sie mit dem QR-Code nach oben in die eigene Zeitleiste: <b>davor, dahinter oder dazwischen</b>.',
     'Karte umdrehen. Richtig gelegt: <b>Karte bleibt</b>. Falsch: Karte kommt aus dem Spiel.',
     'Wer zuerst <b>10 Karten</b> in der Zeitleiste hat (Startkarte zählt mit), gewinnt.'],
-    g: 'Gemeinsam', gtext: '1 Karte mit dem Jahr nach oben in die Mitte – <b>eine Zeitleiste für alle</b>. Gemeinsam das <b>Jahr schätzen</b> und die Karte in die passende <b>Lücke</b> legen. Richtig: Karte bleibt, falsch: raus. Ziel: <b>10 Karten</b> in der Zeitleiste.',
+    g: 'Gemeinsam', gtext: '1 Karte scannen, anhören, umdrehen und in die Mitte legen – <b>eine Zeitleiste für alle</b>. Gemeinsam das <b>Jahr schätzen</b> und die Karte in die passende <b>Lücke</b> legen. Richtig: Karte bleibt, falsch: raus. Ziel: <b>10 Karten</b> in der Zeitleiste.',
     app: 'App: QR-Code oben rechts scannen, Kamera erlauben – in Chrome oder Safari.' },
   cs: { o: 'Originál <i>(2–10 hráčů)</i>', schritte: [
     'Zamíchej karty a polož balíček <b>QR kódem nahoru</b> – roky zůstávají skryté.',
-    'Každý si vezme 1 kartu a položí ji před sebe <b>rokem nahoru</b> – začátek vlastní časové osy.',
+    'Volný začátek: Každý si vezme 1 kartu, <b>naskenuje</b> ji na rozehřátí a pak ji otočí – začátek vlastní časové osy.',
     'Kdo je na tahu, <b>naskenuje</b> horní kartu, poslechne si píseň a vloží kartu QR kódem nahoru do své osy: <b>před, za nebo mezi</b> ostatní karty.',
     'Otoč kartu. Správně: <b>karta zůstává</b>. Špatně: karta jde ze hry.',
     'Kdo má jako první ve své ose <b>10 karet</b> (startovní karta se počítá), vyhrává.'],
-    g: 'Společně', gtext: '1 kartu rokem nahoru doprostřed – <b>jedna osa pro všechny</b>. Společně <b>odhadněte rok</b> a vložte kartu do správné <b>mezery</b>. Správně: karta zůstává, špatně: jde ze hry. Cíl: <b>10 karet</b> na ose.',
+    g: 'Společně', gtext: '1 kartu naskenujte, poslechněte, otočte a položte doprostřed – <b>jedna osa pro všechny</b>. Společně <b>odhadněte rok</b> a vložte kartu do správné <b>mezery</b>. Správně: karta zůstává, špatně: jde ze hry. Cíl: <b>10 karet</b> na ose.',
     app: 'Aplikace: naskenuj QR kód vpravo nahoře, povol kameru – v Chromu nebo Safari.' }
 };
 
