@@ -18,7 +18,9 @@
   .wrap{max-width:1100px;margin:0 auto;padding:20px}
   h1{font:400 40px/1 "Archivo Black",sans-serif;margin:0 0 4px}
   .leiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-  input{width:80px;font:700 16px "Noto Sans";padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--creme)}
+  .d{font:400 16px "Archivo Black",sans-serif;padding:9px 13px;border-radius:10px;background:var(--creme);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);opacity:.45}
+  .d.an{opacity:1;background:var(--farbe);box-shadow:inset 0 0 0 3px var(--ink)}
+  .d.an[data-d="2000"]{color:#fff}
   button{font:400 16px "Archivo Black",sans-serif;padding:10px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--licht);cursor:pointer}
   button.hell{background:var(--creme);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-family:"Noto Sans";font-weight:700}
   .haupt{display:grid;grid-template-columns:2fr 1fr;gap:18px}
@@ -36,7 +38,7 @@
   <h1>Czechster Party</h1>
   <div>Alle Lieder aus dem Spiel nacheinander, ohne Raten.</div>
   <div class="leiste">
-    von <input id="von" type="number" value="1980"> bis <input id="bis" type="number" value="2009">
+    <span id="dek"></span>
     <button id="start">Mischen &amp; abspielen</button>
     <button class="hell" id="sortiert">Nach Jahr</button>
     <button class="hell" id="weiter">Nächstes ▶▶</button>
@@ -52,14 +54,19 @@
   "use strict";
   var $=function(id){return document.getElementById(id)};
   var songs=[], liste=[], pos=-1, player=null, bereit=false, wunsch=null;
+  // Jahrzehnte an-/abwählen (Leitfarben der Karten); Standard 80er, 90er, 2000er
+  var DEK=[[1960,"60er","#E69F00"],[1970,"70er","#56B4E9"],[1980,"80er","#009E73"],[1990,"90er","#F0E442"],[2000,"2000er","#0072B2"],[2010,"2010er","#D55E00"],[2020,"2020er","#CC79A7"]];
+  var an={1980:1,1990:1,2000:1};
+  $("dek").innerHTML=DEK.map(function(d){return '<button class="d'+(an[d[0]]?' an':'')+'" data-d="'+d[0]+'" style="--farbe:'+d[2]+'">'+d[1]+'</button>'}).join(" ");
+  $("dek").onclick=function(e){ var b=e.target.closest(".d"); if(!b) return; var d=+b.getAttribute("data-d");
+    if(an[d]) delete an[d]; else an[d]=1; b.classList.toggle("an",!!an[d]); neu(false); };
   fetch("songs.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     for(var k in d){ var s=d[k]; if(k.charAt(0)!=="_"&&s.ok&&s.v&&s.j) songs.push({code:k,v:s.v,j:s.j,i:s.i,n:s.n}); }
     neu(false);
   });
   function esc(s){return String(s||"").replace(/[<>&]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;"}[c]})}
   function neu(mischen){
-    var von=+$("von").value||0, bis=+$("bis").value||9999;
-    liste=songs.filter(function(s){return s.j>=von&&s.j<=bis});
+    liste=songs.filter(function(s){return an[Math.floor(s.j/10)*10]});
     liste.sort(function(a,b){return a.j-b.j||a.code.localeCompare(b.code)});
     if(mischen) for(var i=liste.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=liste[i]; liste[i]=liste[j]; liste[j]=t; }
     $("zahl").textContent=liste.length+" Lieder";
