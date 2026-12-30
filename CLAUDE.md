@@ -25,6 +25,7 @@ Der Besitzer spricht Deutsch. Antworte auf Deutsch, knapp, und stelle Rückfrage
 | `daten/zlaty_slavik_1962-1991.csv` | Sieger der Publikumswahl, als Maß für historische Bedeutung |
 | `daten/kandidaten_videos.csv` | Gefundene YouTube-Videos zu den Kandidaten (`tools/videos_suchen.py`) |
 | `tools/druckdateien.js` | Erzeugt die Druck-PNGs für meinspiel.de aus `songs.json` |
+| `party.html` | Party-Modus: alle Lieder eines Jahrzehnt-Bereichs nacheinander abspielen (offen, ohne Raten) |
 | `pruefen.html` | Anhörseite: Videos mit JA/NEIN bewerten (Liste: `daten/pruefliste.json`) |
 | `design/spezifikation.md` | **Verbindliches Kartendesign** für den Druck bei meinspiel.de (vom Besitzer vorgegeben) |
 

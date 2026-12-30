@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czechster Party</title>
+<style>
+  @font-face{font-family:"Archivo Black";src:url(schrift/archivo-black-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Archivo Black";src:url(schrift/archivo-black-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+  @font-face{font-family:"Noto Sans";font-weight:400;src:url(schrift/noto-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Noto Sans";font-weight:400;src:url(schrift/noto-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+  @font-face{font-family:"Noto Sans";font-weight:700;src:url(schrift/noto-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Noto Sans";font-weight:700;src:url(schrift/noto-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+  :root{--ocker:#C9A227;--dunkel:#A8841E;--licht:#E3C25A;--ink:#1A1A1A;--creme:#FAF1D6}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:var(--ocker);font:16px/1.4 "Noto Sans",sans-serif;
+    background-image:radial-gradient(circle,var(--dunkel) 0 1.1px,transparent 1.6px);background-size:9px 9px}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  h1{font:400 40px/1 "Archivo Black",sans-serif;margin:0 0 4px}
+  .leiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  input{width:80px;font:700 16px "Noto Sans";padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--creme)}
+  button{font:400 16px "Archivo Black",sans-serif;padding:10px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--licht);cursor:pointer}
+  button.hell{background:var(--creme);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-family:"Noto Sans";font-weight:700}
+  .haupt{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+  @media(max-width:800px){.haupt{grid-template-columns:1fr}}
+  .video{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px var(--ink)}
+  .video iframe,#yt{width:100%;height:100%;display:block}
+  #jetzt{margin-top:10px;font-weight:700;font-size:20px}
+  #jetzt span{font-family:"Archivo Black";margin-right:8px}
+  ol{background:var(--creme);border-radius:12px;box-shadow:0 0 0 2px var(--ink);margin:0;padding:10px 10px 10px 42px;max-height:70vh;overflow:auto;font-size:14px}
+  li{padding:3px 0;cursor:pointer}li.an{font-weight:700;background:var(--licht)}li.weg{opacity:.4;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Czechster Party</h1>
+  <div>Alle Lieder aus dem Spiel nacheinander, ohne Raten.</div>
+  <div class="leiste">
+    von <input id="von" type="number" value="1980"> bis <input id="bis" type="number" value="2009">
+    <button id="start">Mischen &amp; abspielen</button>
+    <button class="hell" id="sortiert">Nach Jahr</button>
+    <button class="hell" id="weiter">Nächstes ▶▶</button>
+    <span id="zahl"></span>
+  </div>
+  <div class="haupt">
+    <div><div class="video"><div id="yt"></div></div><div id="jetzt"></div></div>
+    <ol id="liste"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var songs=[], liste=[], pos=-1, player=null, bereit=false, wunsch=null;
+  fetch("songs.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    for(var k in d){ var s=d[k]; if(k.charAt(0)!=="_"&&s.ok&&s.v&&s.j) songs.push({code:k,v:s.v,j:s.j,i:s.i,n:s.n}); }
+    neu(false);
+  });
+  function esc(s){return String(s||"").replace(/[<>&]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;"}[c]})}
+  function neu(mischen){
+    var von=+$("von").value||0, bis=+$("bis").value||9999;
+    liste=songs.filter(function(s){return s.j>=von&&s.j<=bis});
+    liste.sort(function(a,b){return a.j-b.j||a.code.localeCompare(b.code)});
+    if(mischen) for(var i=liste.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=liste[i]; liste[i]=liste[j]; liste[j]=t; }
+    $("zahl").textContent=liste.length+" Lieder";
+    $("liste").innerHTML=liste.map(function(s,i){return '<li data-i="'+i+'">'+s.j+' · '+esc(s.i)+' – '+esc(s.n)+'</li>'}).join("");
+    pos=-1;
+  }
+  function spiele(i){
+    if(i<0||i>=liste.length) return;
+    pos=i; var s=liste[i];
+    [].forEach.call(document.querySelectorAll("#liste li"),function(li){ li.classList.toggle("an",+li.getAttribute("data-i")===i); });
+    var li=document.querySelector('#liste li[data-i="'+i+'"]'); if(li) li.scrollIntoView({block:"nearest"});
+    $("jetzt").innerHTML="<span>"+s.j+"</span>"+esc(s.i)+" – "+esc(s.n);
+    if(!bereit){ wunsch=s; return; }
+    player.loadVideoById(s.v);
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player("yt",{playerVars:{rel:0,playsinline:1},events:{
+      onReady:function(){ bereit=true; if(wunsch){ player.loadVideoById(wunsch.v); wunsch=null; } },
+      onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED) spiele(pos+1); },
+      onError:function(){ var li=document.querySelector('#liste li[data-i="'+pos+'"]'); if(li) li.classList.add("weg"); spiele(pos+1); }
+    }});
+  };
+  var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+  $("start").onclick=function(){ neu(true); spiele(0); };
+  $("sortiert").onclick=function(){ neu(false); spiele(0); };
+  $("weiter").onclick=function(){ spiele(pos+1); };
+  $("liste").onclick=function(e){ var li=e.target.closest("li"); if(li) spiele(+li.getAttribute("data-i")); };
+})();
+</script>
+</body>
+</html>
