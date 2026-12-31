@@ -73,8 +73,14 @@
     $("liste").innerHTML=liste.map(function(s,i){return '<li data-i="'+i+'">'+s.j+' · '+esc(s.i)+' – '+esc(s.n)+'</li>'}).join("");
     pos=-1;
   }
+  // Bildschirm wach halten: Im Sperrmodus hält das Handy eingebettete YouTube-Videos an.
+  var sperre=null;
+  function wachHalten(){ if(sperre||!("wakeLock" in navigator)) return;
+    navigator.wakeLock.request("screen").then(function(l){ sperre=l; l.addEventListener("release",function(){ sperre=null; }); }).catch(function(){}); }
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&pos>=0) wachHalten(); });
   function spiele(i){
     if(i<0||i>=liste.length) return;
+    wachHalten();
     pos=i; var s=liste[i];
     [].forEach.call(document.querySelectorAll("#liste li"),function(li){ li.classList.toggle("an",+li.getAttribute("data-i")===i); });
     var li=document.querySelector('#liste li[data-i="'+i+'"]'); if(li) li.scrollIntoView({block:"nearest"});
